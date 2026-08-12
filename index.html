@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>منيو مطعم آل مشمش</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --primary: #ff3e3e;
+            --primary-glow: rgba(255, 62, 62, 0.4);
+            --secondary: #ffb703;
+            --secondary-glow: rgba(255, 183, 3, 0.25);
+            --dark: #0a0a0c;
+            --card-bg: linear-gradient(145deg, #18181f 0%, #121217 100%);
+            --card-border: #2a2a35;
+            --light: #f8f9fa;
+            --text-muted: #a0a0ab;
+            --radius: 18px;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Cairo', sans-serif; }
+        body { background-color: var(--dark); color: var(--light); padding-bottom: 30px; min-height: 100vh; }
+
+        header {
+            background: linear-gradient(180deg, #17171d 0%, #0a0a0c 100%);
+            text-align: center;
+            padding: 16px;
+            border-bottom: 1px solid #23232e;
+        }
+        header h1 { font-size: 1.4rem; color: var(--secondary); font-weight: 900; text-shadow: 0 0 12px var(--secondary-glow); }
+        header p { font-size: 0.8rem; color: var(--text-muted); margin-top: 2px; }
+
+        .phones-bar {
+            background: #050507;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 12px;
+            padding: 8px;
+            font-size: 0.82rem;
+            border-bottom: 1px solid #1a1a22;
+            flex-wrap: wrap;
+        }
+        .phones-bar a { color: #fff; text-decoration: none; font-weight: 700; direction: ltr; }
+        .phones-bar i { color: var(--secondary); }
+
+        .container { max-width: 1000px; margin: auto; padding: 15px 12px; }
+
+        .nav-categories {
+            display: flex;
+            gap: 8px;
+            overflow-x: auto;
+            padding: 10px 4px;
+            margin-bottom: 20px;
+            position: sticky;
+            top: 0;
+            background: rgba(10, 10, 12, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 100;
+        }
+        .nav-categories::-webkit-scrollbar { display: none; }
+
+        .category-btn {
+            background: #181820;
+            color: var(--light);
+            border: 1px solid #2d2d3a;
+            padding: 8px 18px;
+            border-radius: 22px;
+            cursor: pointer;
+            white-space: nowrap;
+            font-weight: 700;
+            font-size: 0.85rem;
+            transition: all 0.25s ease;
+        }
+        .category-btn:hover, .category-btn.active {
+            background: linear-gradient(135deg, var(--primary) 0%, #d32f2f 100%);
+            border-color: var(--primary);
+            color: #fff;
+            box-shadow: 0 4px 15px var(--primary-glow);
+        }
+
+        .section-title {
+            font-size: 1.25rem;
+            margin: 28px 0 14px 0;
+            color: var(--secondary);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 800;
+        }
+        .section-title::before {
+            content: ''; width: 4px; height: 20px; background: var(--primary);
+            border-radius: 4px; box-shadow: 0 0 8px var(--primary);
+        }
+
+        .menu-grid { display: grid; grid-template-columns: 1fr; gap: 14px; }
+        @media (min-width: 680px) { .menu-grid { grid-template-columns: repeat(2, 1fr); } }
+        @media (min-width: 992px) { .menu-grid { grid-template-columns: repeat(3, 1fr); } }
+
+        .item-card {
+            background: var(--card-bg);
+            border-radius: var(--radius);
+            border: 1px solid var(--card-border);
+            padding: 12px;
+            display: flex;
+            gap: 12px;
+            align-items: center;
+            justify-content: space-between;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+        }
+
+        .item-details { flex-grow: 1; display: flex; flex-direction: column; gap: 4px; }
+        .item-name { font-size: 1.05rem; color: #fff; font-weight: 800; }
+        .item-desc { font-size: 0.75rem; color: var(--text-muted); line-height: 1.3; margin-bottom: 6px; }
+
+        .prices-container { display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; }
+        .price-badge {
+            background: rgba(255, 183, 3, 0.08);
+            border: 1px solid rgba(255, 183, 3, 0.25);
+            padding: 4px 8px;
+            border-radius: 8px;
+            font-size: 0.78rem;
+            font-weight: 700;
+            color: #fff;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .item-img {
+            width: 88px; height: 88px; border-radius: 14px; object-fit: cover;
+            flex-shrink: 0; border: 1px solid rgba(255,255,255,0.08);
+            background: #181820;
+        }
+
+        .state-box {
+            text-align: center;
+            padding: 40px 20px;
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: var(--radius);
+            margin: 30px 0;
+        }
+        .state-box i { font-size: 2.5rem; color: var(--secondary); margin-bottom: 12px; }
+        .state-box h3 { font-size: 1.1rem; color: #fff; margin-bottom: 8px; }
+        .state-box p { font-size: 0.85rem; color: var(--text-muted); margin-bottom: 15px; }
+
+        .btn {
+            background: var(--primary);
+            color: #fff;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 10px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>مطعم آل مشمش</h1>
+        <p>مشويات وطواجن بلدي 100% 🥩🔥</p>
+    </header>
+
+    <div class="phones-bar">
+        <span><i class="fa-solid fa-phone"></i> للطلبات:</span>
+        <a href="tel:01222924091">01222924091</a> |
+        <a href="tel:01222924090">01222924090</a>
+    </div>
+
+    <div class="container">
+        <div class="nav-categories" id="navCategories"></div>
+
+        <div id="menuContainer">
+            <div class="state-box">
+                <i class="fa-solid fa-spinner fa-spin"></i>
+                <h3>جاري تحميل المنيو...</h3>
+            </div>
+        </div>
+    </div>
+
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+        import { getFirestore, collection, getDocs, onSnapshot } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+
+        const FIREBASE_CONFIG = {
+            apiKey: "AIzaSyD11ToDf1HTBCJLrswy1N1URGAXX5PdpGs",
+            authDomain: "el-mesh-mesh.firebaseapp.com",
+            projectId: "el-mesh-mesh",
+            storageBucket: "el-mesh-mesh.firebasestorage.app",
+            messagingSenderId: "185601851903",
+            appId: "1:185601851903:web:f9faa4cb1add45ae5b67ca"
+        };
+
+        const app = initializeApp(FIREBASE_CONFIG);
+        const db = getFirestore(app);
+
+        let categoriesList = [];
+        let productsList = [];
+
+        function renderProductsHtml(products) {
+            let productsHtml = "";
+            products.forEach(item => {
+                let pricesHtml = "";
+                if (item.prices) {
+                    Object.entries(item.prices).forEach(([unit, price]) => {
+                        pricesHtml += `
+                            <div class="price-badge">
+                                <span>${unit}:</span> <strong>${price} ج.م</strong>
+                            </div>
+                        `;
+                    });
+                }
+
+                productsHtml += `
+                    <div class="item-card">
+                        <div class="item-details">
+                            <div class="item-name">${item.name || 'منتج'}</div>
+                            <div class="item-desc">${item.description || ''}</div>
+                            <div class="prices-container">${pricesHtml}</div>
+                        </div>
+                        <img src="${item.imageUrl || 'https://via.placeholder.com/100?text=No+Image'}" 
+                             class="item-img" alt="${item.name || 'منتج'}" 
+                             onerror="this.src='https://via.placeholder.com/100?text=Error'">
+                    </div>
+                `;
+            });
+            return productsHtml;
+        }
+
+        function renderMenu(categories, products) {
+            const nav = document.getElementById("navCategories");
+            const container = document.getElementById("menuContainer");
+
+            if (!container || !nav) return;
+
+            if (categories.length === 0 && products.length === 0) {
+                container.innerHTML = `
+                    <div class="state-box">
+                        <i class="fa-solid fa-utensils"></i>
+                        <h3>لا توجد منتجات حاليًا</h3>
+                        <p>تأكد من إضافة بيانات المنتجات داخل قاعدة البيانات</p>
+                    </div>
+                `;
+                return;
+            }
+
+            let navHtml = `<button class="category-btn active" onclick="filterCategory('all', event)">الكل</button>`;
+            categories.forEach(cat => {
+                navHtml += `<button class="category-btn" onclick="filterCategory('${cat.id}', event)">${cat.name || 'قسم'}</button>`;
+            });
+            nav.innerHTML = navHtml;
+
+            container.innerHTML = "";
+
+            if (categories.length === 0 && products.length > 0) {
+                const section = document.createElement("div");
+                section.innerHTML = `<h2 class="section-title">الأصناف</h2><div class="menu-grid">${renderProductsHtml(products)}</div>`;
+                container.appendChild(section);
+                return;
+            }
+
+            categories.forEach(cat => {
+                const catProducts = products.filter(p => p.categoryId === cat.id);
+                if (catProducts.length === 0) return;
+
+                const section = document.createElement("div");
+                section.id = `cat-sec-${cat.id}`;
+
+                section.innerHTML = `
+                    <h2 class="section-title">${cat.name || 'قسم'}</h2>
+                    <div class="menu-grid">${renderProductsHtml(catProducts)}</div>
+                `;
+                container.appendChild(section);
+            });
+        }
+
+        window.filterCategory = function(catId, event) {
+            document.querySelectorAll(".category-btn").forEach(b => b.classList.remove("active"));
+            if (event && event.target) event.target.classList.add("active");
+
+            if (catId === "all") {
+                window.scrollTo({ top: 0, behavior: "smooth" });
+            } else {
+                const el = document.getElementById(`cat-sec-${catId}`);
+                if (el) {
+                    const offset = 70;
+                    const top = el.getBoundingClientRect().top + window.pageYOffset - offset;
+                    window.scrollTo({ top: top, behavior: "smooth" });
+                }
+            }
+        };
+
+        async function initMenu() {
+            try {
+                // جلب مباشر وسريع للتصنيفات والمنتجات
+                const [catSnap, prodSnap] = await Promise.all([
+                    getDocs(collection(db, "categories")),
+                    getDocs(collection(db, "products"))
+                ]);
+
+                categoriesList = catSnap.docs.map(doc => ({ id: doc.id, ...doc.data() }));
+                productsList = prodSnap.docs
+                    .map(doc => ({ id: doc.id, ...doc.data() }))
+                    .filter(p => p.available !== false);
+
+                renderMenu(categoriesList, productsList);
+
+                // استماع اختياري لتحديثات اللحظة الحالية (Realtime)
+                onSnapshot(collection(db, "products"), (snapshot) => {
+                    productsList = snapshot.docs
+                        .map(doc => ({ id: doc.id, ...doc.data() }))
+                        .filter(p => p.available !== false);
+                    renderMenu(categoriesList, productsList);
+                });
+
+            } catch (err) {
+                console.error("Firebase fetch error:", err);
+                const container = document.getElementById("menuContainer");
+                if (container) {
+                    container.innerHTML = `
+                        <div class="state-box">
+                            <i class="fa-solid fa-wifi" style="color:var(--primary)"></i>
+                            <h3>تعذر الاتصال بالخادم</h3>
+                            <p>يرجى إضافة رابط الموقع (${window.location.hostname}) في Authorized Domains في Firebase Console</p>
+                            <button class="btn" onclick="window.location.reload()">تحديث الصفحة</button>
+                        </div>
+                    `;
+                }
+            }
+        }
+
+        initMenu();
+    </script>
+</body>
+</html>
